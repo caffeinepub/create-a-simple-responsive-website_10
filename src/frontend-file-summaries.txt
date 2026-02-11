@@ -1,0 +1,10 @@
+{
+  "frontend/src/App.tsx": "Premium high-conversion landing page for Sentri Ring with increased top padding (pt-24 md:pt-28) to prevent header overlap, hero section displaying \"Power in Every Tap.\", deduplicated product gallery (7 images with lightbox), post-gallery BUY NOW CTA, Problem section, How It Works, Key Features grid with premium emojis, Why Sentri Ring comparison, and final CTA section.",
+  "frontend/src/components/Section.tsx": "Reusable section wrapper component that provides consistent spacing, max-width container, centered heading/subtitle layout, and optional muted background variant.",
+  "frontend/src/index.css": "Dark premium design system with matte black/charcoal background (OKLCH 0.12), bold white typography, red accent color (OKLCH 0.55 0.22 25) for primary CTAs, and enforced dark color-scheme to prevent light-mode fallback.",
+  "frontend/tailwind.config.js": "Tailwind configuration with Inter font family and custom shadow utilities for the premium dark luxury-tech aesthetic.",
+  "frontend/index.html": "HTML entry point with Sentri Ring branding, SEO-optimized meta tags, Inter font preload, and dark mode class enforced on the html element to ensure proper theme rendering in draft/preview.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file for future React Query hooks when backend integration is needed.",
+  "frontend/src/content/productImages.ts": "Product image list containing 7 unique images for the Sentri Ring catalogue with descriptive alt text, duplicate charging case image removed.",
+  "frontend/src/components/LightboxModal.tsx": "Accessible full-screen image lightbox modal with keyboard navigation (Escape to close), focus trapping, and click-outside-to-close functionality."
+}

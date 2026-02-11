@@ -1,0 +1,25 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-ensure-the-hero-headline-text-power-in-every-tap-is-visible-in-draft-preview-renders-by-making-the-app-default-to-the-intended-dark-theme-so-white-hero-text-does-not-render-on-a-light-background-and-verify-the-hero-section-is-not-visually-hidden-clipped-overlapped-by-the-fixed-header-across-common-breakpoints",
+      "featureTitle": "Ensure the Hero headline text “Power in Every Tap.” is visible in draft/preview renders by making the app default to the intended dark theme (so white hero text does not render on a light background), and verify the Hero section is not visually hidden/clipped/overlapped by the fixed header across common breakpoints.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-21"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

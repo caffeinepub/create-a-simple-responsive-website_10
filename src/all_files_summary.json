@@ -1,0 +1,18 @@
+{
+  "backend/main.mo": "Empty Motoko actor placeholder.",
+  "feature_evidence.json": "Feature evidence report linking feature requirements to relevant frontend files and components.",
+  "frontend-file-summaries.txt": "Prewritten summaries of various frontend files describing layout, components, and theme.",
+  "frontend/index.css": "Tailwind base styles defining light and dark theme CSS variables and applying global background and text colors.",
+  "frontend/index.html": "HTML entry point with dark mode class, SEO meta tags, and Inter font loading.",
+  "frontend/src/App.tsx": "Main landing page component with hero section, smooth scrolling, product gallery, and lightbox handling.",
+  "frontend/src/components/LightboxModal.tsx": "Fullscreen lightbox modal with escape key support, click-outside close, and scroll locking.",
+  "frontend/src/components/Section.tsx": "Empty file placeholder for a future Section component.",
+  "frontend/src/content/productImages.ts": "Exports an array of seven product image objects with src and alt text.",
+  "frontend/src/hooks/useActor.ts": "Custom hook that creates and caches backend actors based on the authenticated Internet Identity.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Internet Identity auth provider and hook handling login, identity loading, and context state.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder for future data-fetching hooks.",
+  "frontend/src/index.css": "Tailwind base styles defining a premium dark theme with red accents and enforced dark mode.",
+  "frontend/src/main.tsx": "App entry point initializing React Query, Internet Identity provider, and rendering App.",
+  "frontend/tailwind.config.js": "Tailwind config enabling class-based dark mode, custom fonts, HSL-based theme colors, spacing, shadows, and plugins for animations and typography.",
+  "project_state.json": "Project state describing requirements for a premium dark-themed Sentri Ring landing page redesign, with notes on structure, CTAs, image handling, and known issues."
+}

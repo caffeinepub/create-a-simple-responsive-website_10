@@ -1,0 +1,34 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix Hero headline visibility in draft preview (default dark theme + header overlap)",
+  "requirements": [
+    {
+      "id": "REQ-21",
+      "summary": "Force intended dark theme in draft/preview so the white Hero headline “Power in Every Tap.” has proper contrast, and ensure the fixed header does not overlap/clip the Hero headline across breakpoints.",
+      "acceptanceCriteria": [
+        "In draft/preview, the Hero section renders the headline text exactly “Power in Every Tap.” and it is clearly visible on initial page load without scrolling.",
+        "The Hero headline has sufficient contrast against its background in draft/preview (no white-on-white rendering).",
+        "The fixed header does not cover or clip the Hero headline on mobile and desktop viewport sizes.",
+        "No user-facing text is changed as part of this fix (headline remains exactly “Power in Every Tap.”)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Set the document to default to dark mode in draft/preview by applying the Tailwind dark-mode class at the root (e.g., on the <html> element) so theme tokens resolve to dark values on initial load."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Harden theme defaults to prevent light-theme token fallback in preview: ensure the base layer enforces dark color-scheme/variables when the root has the dark class, and keep body/html background/foreground consistent with the intended dark palette."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Adjust top spacing/offset behavior for the fixed header so the Hero headline is never visually overlapped/clipped (e.g., slightly increase main top padding and/or add appropriate scroll/spacing utilities) while keeping the landing-page structure and all user-facing text unchanged (headline must remain exactly “Power in Every Tap.”)."
+        }
+      ]
+    }
+  ]
+}

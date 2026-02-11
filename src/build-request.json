@@ -1,0 +1,38 @@
+{
+  "kind": "build_request",
+  "title": "Fix Hero headline visibility in draft preview",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-21",
+      "text": "Ensure the Hero headline text “Power in Every Tap.” is visible in draft/preview renders by making the app default to the intended dark theme (so white hero text does not render on a light background), and verify the Hero section is not visually hidden/clipped/overlapped by the fixed header across common breakpoints.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "In draft I am not able to see power in every tap part make sure that you make them available to see"
+        ]
+      },
+      "acceptanceCriteria": [
+        "In draft/preview, the Hero section renders the headline text exactly “Power in Every Tap.” and it is clearly visible on initial page load without scrolling.",
+        "The Hero headline has sufficient contrast against its background in draft/preview (no white-on-white rendering).",
+        "The fixed header does not cover or clip the Hero headline on mobile and desktop viewport sizes.",
+        "No user-facing text is changed as part of this fix (headline remains exactly “Power in Every Tap.”)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui (immutable paths).",
+    "Keep all user-facing text in English."
+  ],
+  "nonGoals": [
+    "Do not add new sections or change the landing-page structure.",
+    "Do not change product pricing, CTA labels, or gallery/lightbox behavior beyond what is necessary to restore Hero headline visibility."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

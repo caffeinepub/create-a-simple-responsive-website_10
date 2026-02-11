@@ -1,0 +1,274 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 13,
+  "summary": "Redesign the Sentri Ring (Sentri Shakti Ring) website into a premium, high-conversion product landing page with a dark luxury-tech theme and strong direct-purchase focus, featuring a buy-focused hero, premium image catalogue with zoom, and additional conversion sections: Problem, How It Works (3 steps with icons), Key Features grid, Why Sentri Ring comparison, and a final CTA/order section.",
+  "architectural_notes": [
+    "Theme requirement updated: dark premium (matte black/charcoal) with bold white typography and red accent buttons; prioritize minimal, conversion-focused layout.",
+    "Product images will be user-uploaded and should be presented in a premium grid gallery with click-to-zoom/full-view interaction.",
+    "Landing page structure expanded beyond the prior 3 sections to include: Hero, Product Catalogue, Problem, How It Works (3 steps with icons), Key Features grid, Why Sentri Ring comparison, and Final CTA.",
+    "Hero copy update: subheadline should be “Instant Emergency Alerts. Silent. Smart. Reliable.” and include primary “BUY NOW” CTA with supporting line “Secure Checkout | Limited Availability”.",
+    "Final CTA button copy: “Order Sentri Ring Now” (with price ₹6,000 and statement “Your Safety Should Never Be Optional.”).",
+    "User requested flow emphasis: show the product images as a Catalogue section, and place the “Buy Now” option/CTA immediately after the catalogue.",
+    "Ensure no duplicate product images are rendered: keep a single premium hero image and ensure any duplicated upload appears only once across the page; preserve clean spacing after removal.",
+    "Key Features titles should include tasteful, premium (not childish) emojis prefixed to each feature title."
+  ],
+  "known_issues": [
+    "Duplicate product image uploaded is currently appearing twice; must remove the duplicate so it appears only once on the page.",
+    "In draft preview, the Hero headline/copy “Power in Every Tap.” is not visible; must ensure it renders and is visible in the Hero section."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-public-facing-website-no-login-required-with-a-clear-landing-page-structure-top-navigation-hero-section-at-least-3-content-sections-e-g-about-services-features-contact-and-a-footer",
+      "title": "Create a responsive public-facing website (no login required) with a clear landing page structure: top navigation, hero section, at least 3 content sections (e.g., About, Services/Features, Contact), and a footer.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-a-coherent-visual-theme-colors-typography-spacing-and-component-style-consistently-across-the-website-using-tailwind-css-avoid-blue-purple-as-primary-colors-unless-explicitly-requested",
+      "title": "Define and apply a coherent visual theme (colors, typography, spacing, and component style) consistently across the website, using Tailwind CSS. Avoid blue/purple as primary colors unless explicitly requested.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-seo-accessibility-essentials-descriptive-page-title-meta-description-semantic-headings-one-h1-accessible-contrast-and-keyboard-navigable-links-buttons",
+      "title": "Add basic SEO/accessibility essentials: descriptive page title, meta description, semantic headings (one H1), accessible contrast, and keyboard-navigable links/buttons.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-redesign-the-existing-single-page-site-into-a-minimal-premium-high-conversion-product-landing-page-for-the-brand-sentri-ring-sentri-shakti-ring-and-product-smart-silent-distress-safety-ring-using-a-dark-luxury-tech-style-matte-black-charcoal-background-bold-white-typography-and-red-accent-color-for-primary-buttons-with-clean-spacing-and-no-clutter-unnecessary-sections",
+      "title": "Redesign the existing single-page site into a minimal, premium, high-conversion product landing page for the brand “Sentri Ring (Sentri Shakti Ring)” and product “Smart Silent Distress Safety Ring”, using a dark luxury-tech style: matte black/charcoal background, bold white typography, and red accent color for primary buttons, with clean spacing and no clutter/unnecessary sections.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-multi-section-lumina-content-about-features-services-contact-large-footer-link-set-with-the-requested-3-section-structure-only-1-hero-2-product-catalogue-3-final-buy-keep-navigation-minimal-brand-a-single-buy-anchor-link-button-or-remove-it-entirely-if-it-adds-clutter-while-preserving-smooth-scrolling-for-any-remaining-anchors",
+      "title": "Replace the current multi-section “Lumina” content (About/Features/Services/Contact + large footer link set) with the requested 3-section structure only: (1) Hero, (2) Product Catalogue, (3) Final Buy. Keep navigation minimal (brand + a single “Buy” anchor link/button) or remove it entirely if it adds clutter, while preserving smooth scrolling for any remaining anchors.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-hero-section-exactly-with-the-following-english-copy-and-pricing-headline-power-in-every-tap-subheadline-india-s-smart-silent-distress-ring-and-clearly-displayed-price-6-000-show-one-main-product-image-in-a-large-premium-format-use-the-first-image-from-the-product-image-set-as-the-hero-image-by-default",
+      "title": "Implement the HERO section exactly with the following English copy and pricing: Headline “Power in Every Tap.”, subheadline “India’s Smart Silent Distress Ring.”, and clearly displayed price “₹6,000”. Show one main product image in a large premium format (use the first image from the product image set as the hero image by default).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-product-catalogue-section-that-displays-all-uploaded-product-images-together-in-a-premium-grid-gallery-layout-equal-spacing-large-high-quality-thumbnails-no-extra-text-between-images-when-a-user-clicks-an-image-it-opens-in-a-full-view-zoom-experience-e-g-modal-lightbox-with-accessible-keyboard-controls-escape-to-close-and-appropriate-alt-text",
+      "title": "Add a PRODUCT CATALOGUE section that displays all uploaded product images together in a premium grid gallery layout: equal spacing, large high-quality thumbnails, no extra text between images. When a user clicks an image, it opens in a full-view/zoom experience (e.g., modal/lightbox) with accessible keyboard controls (Escape to close) and appropriate alt text.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-final-buy-section-with-a-bold-price-display-6-000-a-strong-red-primary-button-labeled-buy-now-and-the-supporting-line-secure-checkout-limited-availability-the-button-should-be-visually-dominant-and-scroll-targetable-from-any-buy-link-in-the-header-if-present",
+      "title": "Add the FINAL BUY section with a bold price display “₹6,000”, a strong red primary button labeled “BUY NOW”, and the supporting line “Secure Checkout | Limited Availability”. The button should be visually dominant and scroll-targetable from any “Buy” link in the header (if present).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-site-wide-branding-and-seo-metadata-to-match-the-product-page-set-the-document-title-and-meta-description-for-sentri-ring-sentri-shakti-ring-and-ensure-user-facing-text-tone-is-confident-premium-protective-and-modern-english-only-remove-replace-any-remaining-lumina-branding-text-in-the-ui",
+      "title": "Update site-wide branding and SEO metadata to match the product page: set the document title and meta description for Sentri Ring (Sentri Shakti Ring) and ensure user-facing text tone is confident, premium, protective, and modern (English only). Remove/replace any remaining “Lumina” branding text in the UI.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-hero-section-copy-and-conversion-elements-to-match-the-latest-requested-purchase-first-layout-keep-headline-power-in-every-tap-change-the-subheadline-to-instant-emergency-alerts-silent-smart-reliable-show-the-price-6-000-prominently-keep-the-primary-cta-button-label-buy-now-linking-to-the-final-cta-section-and-add-the-supporting-line-under-the-hero-cta-secure-checkout-limited-availability",
+      "title": "Update the HERO section copy and conversion elements to match the latest requested purchase-first layout: keep headline “Power in Every Tap.”, change the subheadline to “Instant Emergency Alerts. Silent. Smart. Reliable.”, show the price “₹6,000” prominently, keep the primary CTA button label “BUY NOW” linking to the final CTA section, and add the supporting line under the hero CTA: “Secure Checkout | Limited Availability”.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-placeholder-product-image-list-with-the-7-user-uploaded-images-and-ensure-they-all-appear-in-the-product-catalogue-grid-and-lightbox-use-the-first-image-in-the-list-as-the-hero-image-by-default-uploaded-filenames-img-1391-jpeg-img-1364-jpeg-d8285be4-c680-4bd8-9506-f4f4f25d1696-png-05a06459-8078-4bc1-a7bd-604d52a2fbfa-png-adbf6049-66fe-47bb-b83d-c562c411c3d6-png-597746bc-a5ec-4462-a209-144399325c06-png-4b451b30-cbf9-44aa-b8c6-b8edcfd9380a-png",
+      "title": "Replace the placeholder product image list with the 7 user-uploaded images and ensure they all appear in the Product Catalogue grid and lightbox. Use the first image in the list as the hero image by default. Uploaded filenames: IMG_1391.jpeg, IMG_1364.jpeg, D8285BE4-C680-4BD8-9506-F4F4F25D1696.png, 05A06459-8078-4BC1-A7BD-604D52A2FBFA.png, ADBF6049-66FE-47BB-B83D-C562C411C3D6.png, 597746BC-A5EC-4462-A209-144399325C06.png, 4B451B30-CBF9-44AA-B8C6-B8EDCFD9380A.png.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-new-problem-section-after-the-product-catalogue-section-with-the-headline-exactly-emergencies-don-t-give-warnings-and-a-short-emotionally-resonant-paragraph-explaining-why-instant-safety-matters-english-only-styled-to-match-the-existing-premium-dark-luxury-tech-theme",
+      "title": "Add a new “Problem” section after the Product Catalogue section with the headline exactly “Emergencies Don’t Give Warnings.” and a short, emotionally resonant paragraph explaining why instant safety matters (English only), styled to match the existing premium dark luxury-tech theme.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-new-how-it-works-section-after-the-problem-section-showing-3-steps-with-icons-and-the-exact-step-texts-tap-the-ring-3-times-alert-activates-instantly-and-location-shared-with-trusted-contacts",
+      "title": "Add a new “How It Works” section after the Problem section showing 3 steps with icons and the exact step texts: “Tap the ring 3 times”, “Alert activates instantly”, and “Location shared with trusted contacts”.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-new-key-features-section-after-how-it-works-using-a-grid-style-layout-listing-exactly-these-features-instant-sos-activation-discreet-stylish-design-lightweight-comfortable-long-battery-backup-reliable-alert-transmission",
+      "title": "Add a new “Key Features” section after How It Works, using a grid-style layout listing exactly these features: “Instant SOS Activation”, “Discreet & Stylish Design”, “Lightweight & Comfortable”, “Long Battery Backup”, “Reliable Alert Transmission”.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-new-why-sentri-ring-comparison-section-after-key-features-clearly-comparing-phone-requires-unlocking-safety-apps-need-screen-access-sentri-ring-instant-silent-styled-as-a-clean-premium-comparison",
+      "title": "Add a new “Why Sentri Ring” comparison section after Key Features, clearly comparing: “Phone – requires unlocking”, “Safety apps – need screen access”, “Sentri Ring – instant & silent”, styled as a clean premium comparison.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-update-the-current-final-buy-section-into-the-requested-final-cta-section-content-headline-exactly-your-safety-should-never-be-optional-show-price-6-000-and-use-a-large-red-cta-button-labeled-exactly-order-sentri-ring-now-keep-the-section-anchorable-from-header-hero-buy-now-actions-scroll-target",
+      "title": "Replace/update the current final buy section into the requested final CTA section content: headline exactly “Your Safety Should Never Be Optional.”, show price “₹6,000”, and use a large red CTA button labeled exactly “Order Sentri Ring Now”. Keep the section anchorable from header/hero “BUY NOW” actions (scroll target).",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-newly-uploaded-image-file-4b451b30-cbf9-44aa-b8c6-b8edcfd9380a-1-png-to-the-product-catalogue-image-set-so-it-appears-as-an-additional-tile-in-the-product-gallery-grid-and-opens-in-the-existing-lightbox-when-clicked",
+      "title": "Add the newly uploaded image file `4B451B30-CBF9-44AA-B8C6-B8EDCFD9380A-1.png` to the product catalogue image set so it appears as an additional tile in the Product Gallery grid and opens in the existing lightbox when clicked.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-visually-prominent-buy-now-call-to-action-immediately-after-the-product-gallery-section-that-scrolls-to-the-existing-final-cta-section-buy-and-uses-english-only-user-facing-text",
+      "title": "Add a visually prominent “Buy Now” call-to-action immediately after the Product Gallery section that scrolls to the existing final CTA section (`#buy`) and uses English-only user-facing text.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-accidentally-duplicated-product-image-so-the-same-product-image-does-not-appear-more-than-once-anywhere-on-the-page-including-across-the-hero-image-and-the-product-gallery-tiles-ensure-the-hero-section-still-displays-exactly-one-main-premium-product-image-and-adjust-spacing-layout-to-remain-clean-after-the-removal",
+      "title": "Remove the accidentally duplicated product image so the same product image does not appear more than once anywhere on the page, including across the Hero image and the Product Gallery tiles. Ensure the Hero section still displays exactly one main premium product image, and adjust spacing/layout to remain clean after the removal.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-key-features-section-ui-to-prefix-each-feature-title-with-a-tasteful-premium-looking-emoji-not-childish-while-keeping-the-existing-dark-luxury-tech-styling-and-typography",
+      "title": "Update the Key Features section UI to prefix each feature title with a tasteful, premium-looking emoji (not childish) while keeping the existing dark luxury-tech styling and typography.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-hero-headline-text-power-in-every-tap-is-visible-in-draft-preview-renders-by-making-the-app-default-to-the-intended-dark-theme-so-white-hero-text-does-not-render-on-a-light-background-and-verify-the-hero-section-is-not-visually-hidden-clipped-overlapped-by-the-fixed-header-across-common-breakpoints",
+      "title": "Ensure the Hero headline text “Power in Every Tap.” is visible in draft/preview renders by making the app default to the intended dark theme (so white hero text does not render on a light background), and verify the Hero section is not visually hidden/clipped/overlapped by the fixed header across common breakpoints.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a website (requirements TBD)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Apply premium dark theme: matte black/charcoal background, bold white typography, red accent buttons; minimal, luxury tech product feel with no clutter",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Build Hero section with headline “Power in Every Tap.”, subheadline “India’s Smart Silent Distress Ring.”, main product image, and clear price display (₹6,000)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add Product Catalogue section displaying all uploaded product images in a clean premium grid with equal spacing and click-to-zoom/full-view behavior",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add Final Buy section with bold price (₹6,000), strong red “BUY NOW” button, and supporting line “Secure Checkout | Limited Availability”",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Set site tone/copy style to confident, premium, protective, modern and keep page focused on conversion (single product page, minimal sections)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add a Problem section with headline “Emergencies Don’t Give Warnings.” and a short emotional explanation about why instant safety matters",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add a How It Works section showing 3 steps with icons: tap ring 3 times, alert activates instantly, location shared with trusted contacts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add a Key Features grid section listing: Instant SOS Activation, Discreet & Stylish Design, Lightweight & Comfortable, Long Battery Backup, Reliable Alert Transmission",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Add a Why Sentri Ring comparison section (Phone requires unlocking; Safety apps need screen access; Sentri Ring is instant & silent)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Add a final CTA section with statement “Your Safety Should Never Be Optional.”, price ₹6,000, and red button labeled “Order Sentri Ring Now”",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Remove accidentally duplicated product image so it appears only once on the page (hero + catalogue), keeping clean spacing after removal",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Update Key Features section to add tasteful/premium emojis before each feature title (engaging but not childish)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Sentri Ring (Sentri Shakti Ring) product website",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
