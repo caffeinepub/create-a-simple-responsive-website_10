@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 13,
-  "summary": "Redesign the Sentri Ring (Sentri Shakti Ring) website into a premium, high-conversion product landing page with a dark luxury-tech theme and strong direct-purchase focus, featuring a buy-focused hero, premium image catalogue with zoom, and additional conversion sections: Problem, How It Works (3 steps with icons), Key Features grid, Why Sentri Ring comparison, and a final CTA/order section.",
+  "projectStateVersion": 15,
+  "summary": "Redesign the Sentri Ring (Sentri Shakti Ring) website into a premium, high-conversion product landing page with a dark luxury-tech theme and strong direct-purchase focus, featuring a buy-focused hero, premium image catalogue with zoom, and additional conversion sections: Problem, How It Works (3 steps with icons), Key Features grid, Why Sentri Ring comparison, and a final CTA/order section — with product price set to ₹5,500 (replacing prior ₹6,000).",
   "architectural_notes": [
     "Theme requirement updated: dark premium (matte black/charcoal) with bold white typography and red accent buttons; prioritize minimal, conversion-focused layout.",
     "Product images will be user-uploaded and should be presented in a premium grid gallery with click-to-zoom/full-view interaction.",
@@ -10,13 +10,14 @@
     "Final CTA button copy: “Order Sentri Ring Now” (with price ₹6,000 and statement “Your Safety Should Never Be Optional.”).",
     "User requested flow emphasis: show the product images as a Catalogue section, and place the “Buy Now” option/CTA immediately after the catalogue.",
     "Ensure no duplicate product images are rendered: keep a single premium hero image and ensure any duplicated upload appears only once across the page; preserve clean spacing after removal.",
-    "Key Features titles should include tasteful, premium (not childish) emojis prefixed to each feature title."
+    "Key Features titles should include tasteful, premium (not childish) emojis prefixed to each feature title.",
+    "Price requirement updated: display ₹5,500 (not ₹6,000) consistently anywhere price is shown (Hero, post-catalogue CTA if any, Final CTA/Order section, metadata if present)."
   ],
   "known_issues": [
     "Duplicate product image uploaded is currently appearing twice; must remove the duplicate so it appears only once on the page.",
     "In draft preview, the Hero headline/copy “Power in Every Tap.” is not visible; must ensure it renders and is visible in the Hero section."
   ],
-  "isFixRequest": true,
+  "isFixRequest": false,
   "existing_features": [
     {
       "id": "feature-create-a-responsive-public-facing-website-no-login-required-with-a-clear-landing-page-structure-top-navigation-hero-section-at-least-3-content-sections-e-g-about-services-features-contact-and-a-footer",
@@ -185,6 +186,22 @@
         "REQ-21"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-update-all-user-visible-pricing-on-the-landing-page-from-6-000-to-5-500-including-at-minimum-the-hero-section-price-and-the-final-cta-section-price-keeping-the-same-rupee-symbol-and-comma-formatting",
+      "title": "Update all user-visible pricing on the landing page from “₹6,000” to “₹5,500”, including (at minimum) the Hero section price and the Final CTA section price, keeping the same rupee symbol and comma formatting.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-seo-title-metadata-that-includes-the-old-price-so-that-any-price-shown-in-the-html-document-title-and-meta-description-is-changed-from-6-000-to-5-500",
+      "title": "Update SEO/title metadata that includes the old price so that any price shown in the HTML document title and meta description is changed from “₹6,000” to “₹5,500”.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -263,6 +280,12 @@
     {
       "id": "AR-13",
       "summary": "Update Key Features section to add tasteful/premium emojis before each feature title (engaging but not childish)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Update all displayed pricing from ₹6,000 to ₹5,500 (Hero + Final CTA/Order section and anywhere else the price appears)",
       "reqIds": [],
       "status": "pending"
     }

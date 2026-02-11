@@ -2,12 +2,10 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-ensure-the-hero-headline-text-power-in-every-tap-is-visible-in-draft-preview-renders-by-making-the-app-default-to-the-intended-dark-theme-so-white-hero-text-does-not-render-on-a-light-background-and-verify-the-hero-section-is-not-visually-hidden-clipped-overlapped-by-the-fixed-header-across-common-breakpoints",
-      "featureTitle": "Ensure the Hero headline text “Power in Every Tap.” is visible in draft/preview renders by making the app default to the intended dark theme (so white hero text does not render on a light background), and verify the Hero section is not visually hidden/clipped/overlapped by the fixed header across common breakpoints.",
+      "featureId": "feature-update-all-user-visible-pricing-on-the-landing-page-from-6-000-to-5-500-including-at-minimum-the-hero-section-price-and-the-final-cta-section-price-keeping-the-same-rupee-symbol-and-comma-formatting",
+      "featureTitle": "Update all user-visible pricing on the landing page from “₹6,000” to “₹5,500”, including (at minimum) the Hero section price and the Final CTA section price, keeping the same rupee symbol and comma formatting.",
       "files": [
-        "frontend/index.html",
-        "frontend/src/App.tsx",
-        "frontend/src/index.css"
+        "frontend/src/App.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -17,7 +15,25 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-21"
+        "REQ-22"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-seo-title-metadata-that-includes-the-old-price-so-that-any-price-shown-in-the-html-document-title-and-meta-description-is-changed-from-6-000-to-5-500",
+      "featureTitle": "Update SEO/title metadata that includes the old price so that any price shown in the HTML document title and meta description is changed from “₹6,000” to “₹5,500”.",
+      "files": [
+        "frontend/index.html"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-23"
       ],
       "confidence": "high"
     }

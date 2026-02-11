@@ -1,28 +1,35 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-11T12:15:49.389Z",
+  "generatedAt": "2026-02-11T17:26:58.491Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 1,
-    "implemented": 1,
+    "total": 2,
+    "implemented": 2,
     "items": [
       {
-        "id": "REQ-21",
-        "summary": "Ensure the Hero headline text “Power in Every Tap.” is visible in draft/preview renders by making the app default to the intended dark theme (so white hero text does not render on a light background), and verify the Hero section is not visually hidden/clipped/overlapped by the fixed header across common breakpoints.",
+        "id": "REQ-22",
+        "summary": "Update all user-visible pricing on the landing page from “₹6,000” to “₹5,500”, including (at minimum) the Hero section price and the Final CTA section price, keeping the same rupee symbol and comma formatting.",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/index.html",
-          "frontend/src/index.css",
           "frontend/src/App.tsx"
         ],
         "matchedFiles": [
-          "frontend/index.html",
-          "frontend/src/index.css",
           "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-23",
+        "summary": "Update SEO/title metadata that includes the old price so that any price shown in the HTML document title and meta description is changed from “₹6,000” to “₹5,500”.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/index.html"
+        ],
+        "matchedFiles": [
+          "frontend/index.html"
         ]
       }
     ]
@@ -34,7 +41,6 @@
     "frontend-implementation-plan.json",
     "frontend/index.html",
     "frontend/src/App.tsx",
-    "frontend/src/index.css",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

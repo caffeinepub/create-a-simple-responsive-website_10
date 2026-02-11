@@ -77,7 +77,7 @@ function App() {
                 </div>
                 
                 <div className="flex items-baseline gap-2">
-                  <span className="text-5xl font-bold text-white">₹6,000</span>
+                  <span className="text-5xl font-bold text-white">₹5,500</span>
                 </div>
 
                 <div className="space-y-3">
@@ -331,7 +331,7 @@ function App() {
                   Your Safety Should Never Be Optional.
                 </h2>
                 <div className="flex items-baseline justify-center gap-2">
-                  <span className="text-6xl font-bold text-white">₹6,000</span>
+                  <span className="text-6xl font-bold text-white">₹5,500</span>
                 </div>
               </div>
 

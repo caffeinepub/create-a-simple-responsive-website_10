@@ -1,35 +1,51 @@
 {
   "kind": "build_request",
-  "title": "Fix Hero headline visibility in draft preview",
-  "priority": "high",
+  "title": "Update all displayed pricing to ₹5,500",
+  "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-21",
-      "text": "Ensure the Hero headline text “Power in Every Tap.” is visible in draft/preview renders by making the app default to the intended dark theme (so white hero text does not render on a light background), and verify the Hero section is not visually hidden/clipped/overlapped by the fixed header across common breakpoints.",
+      "id": "REQ-22",
+      "text": "Update all user-visible pricing on the landing page from “₹6,000” to “₹5,500”, including (at minimum) the Hero section price and the Final CTA section price, keeping the same rupee symbol and comma formatting.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "recent-messages"
+          "msg-7"
         ],
         "quotes": [
-          "In draft I am not able to see power in every tap part make sure that you make them available to see"
+          "Just change the price and keep it 5,500"
         ]
       },
       "acceptanceCriteria": [
-        "In draft/preview, the Hero section renders the headline text exactly “Power in Every Tap.” and it is clearly visible on initial page load without scrolling.",
-        "The Hero headline has sufficient contrast against its background in draft/preview (no white-on-white rendering).",
-        "The fixed header does not cover or clip the Hero headline on mobile and desktop viewport sizes.",
-        "No user-facing text is changed as part of this fix (headline remains exactly “Power in Every Tap.”)."
+        "Hero section displays the price exactly as “₹5,500”.",
+        "Final CTA section (#buy) displays the price exactly as “₹5,500”.",
+        "No “₹6,000” price text remains visible anywhere in the rendered page."
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "text": "Update SEO/title metadata that includes the old price so that any price shown in the HTML document title and meta description is changed from “₹6,000” to “₹5,500”.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-7"
+        ],
+        "quotes": [
+          "Just change the price and keep it 5,500"
+        ]
+      },
+      "acceptanceCriteria": [
+        "`frontend/index.html` document `<title>` contains “₹5,500” (not “₹6,000”).",
+        "`frontend/index.html` meta description contains “₹5,500” (not “₹6,000”)."
       ]
     }
   ],
   "constraints": [
-    "Do not edit files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui (immutable paths).",
-    "Keep all user-facing text in English."
+    "Frontend immutablePaths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui."
   ],
   "nonGoals": [
-    "Do not add new sections or change the landing-page structure.",
-    "Do not change product pricing, CTA labels, or gallery/lightbox behavior beyond what is necessary to restore Hero headline visibility."
+    "Do not change any copy other than the price text.",
+    "Do not change styling, layout, images, or CTA button labels/links.",
+    "No backend (Motoko) changes."
   ],
   "imageRequirements": {
     "required": [],

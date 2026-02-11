@@ -1,11 +1,10 @@
 # Specification
 
 ## Summary
-**Goal:** Make the Hero headline “Power in Every Tap.” clearly visible in draft/preview by ensuring the intended dark theme is applied and the fixed header does not overlap the Hero across common breakpoints.
+**Goal:** Update all user-visible and SEO-displayed pricing on the landing page from “₹6,000” to “₹5,500” without changing anything else.
 
 **Planned changes:**
-- Default the app’s draft/preview rendering to the intended dark theme so the white Hero headline does not render on a light background.
-- Adjust Hero layout/spacing/z-index as needed so the fixed header does not visually hide, clip, or overlap the Hero headline on mobile and desktop viewports.
-- Verify the Hero headline remains exactly “Power in Every Tap.” and is visible on initial page load without scrolling in draft/preview.
+- Replace all visible “₹6,000” price text on the landing page with “₹5,500”, including the Hero section and Final CTA (#buy).
+- Update `frontend/index.html` `<title>` and meta description to use “₹5,500” wherever the old price appears.
 
-**User-visible outcome:** In draft/preview, the landing page Hero headline “Power in Every Tap.” is immediately visible with sufficient contrast, and it is not covered or clipped by the fixed header on common screen sizes.
+**User-visible outcome:** The landing page (including SEO title/description) consistently shows the price as “₹5,500”, with no remaining “₹6,000” text visible.
