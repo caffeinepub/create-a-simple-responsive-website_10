@@ -1,10 +1,12 @@
 {
-  "frontend/src/App.tsx": "Premium high-conversion landing page for Sentri Ring with increased top padding (pt-24 md:pt-28) to prevent header overlap, hero section displaying \"Power in Every Tap.\" with ₹5,500 price, deduplicated product gallery (7 images with lightbox), post-gallery BUY NOW CTA, Problem section, How It Works, Key Features grid with premium emojis, Why Sentri Ring comparison, and final CTA section with ₹5,500 price.",
+  "frontend/src/App.tsx": "Main landing page component with hash-based routing support that conditionally renders CheckoutView or the landing page, all BUY NOW CTAs navigate to checkout via hash navigation, and lightbox state is cleared when switching to checkout view.",
   "frontend/src/components/Section.tsx": "Reusable section wrapper component that provides consistent spacing, max-width container, centered heading/subtitle layout, and optional muted background variant.",
   "frontend/src/index.css": "Dark premium design system with matte black/charcoal background (OKLCH 0.12), bold white typography, red accent color (OKLCH 0.55 0.22 25) for primary CTAs, and enforced dark color-scheme to prevent light-mode fallback.",
   "frontend/tailwind.config.js": "Tailwind configuration with Inter font family and custom shadow utilities for the premium dark luxury-tech aesthetic.",
   "frontend/index.html": "HTML entry point with Sentri Ring branding, SEO-optimized meta tags showing ₹5,500 price in title and description, Inter font preload, and dark mode class enforced on the html element to ensure proper theme rendering in draft/preview.",
   "frontend/src/hooks/useQueries.ts": "Placeholder file for future React Query hooks when backend integration is needed.",
   "frontend/src/content/productImages.ts": "Product image list containing 7 unique images for the Sentri Ring catalogue with descriptive alt text, duplicate charging case image removed.",
-  "frontend/src/components/LightboxModal.tsx": "Accessible full-screen image lightbox modal with keyboard navigation (Escape to close), focus trapping, and click-outside-to-close functionality."
+  "frontend/src/components/LightboxModal.tsx": "Accessible full-screen image lightbox modal with keyboard navigation (Escape to close), focus trapping, and click-outside-to-close functionality.",
+  "frontend/src/hooks/useHashRoute.ts": "Lightweight hash-based navigation hook that manages route state (landing/checkout) and provides a navigate function, with browser back/forward support via hashchange listener.",
+  "frontend/src/views/CheckoutView.tsx": "Dedicated checkout page component with order summary for Sentri Ring at ₹5,500, accessible shipping form with client-side validation and inline error messages, confirmation state on successful submission, and back-to-product navigation."
 }

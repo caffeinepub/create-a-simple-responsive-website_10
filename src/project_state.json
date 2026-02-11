@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 15,
-  "summary": "Redesign the Sentri Ring (Sentri Shakti Ring) website into a premium, high-conversion product landing page with a dark luxury-tech theme and strong direct-purchase focus, featuring a buy-focused hero, premium image catalogue with zoom, and additional conversion sections: Problem, How It Works (3 steps with icons), Key Features grid, Why Sentri Ring comparison, and a final CTA/order section — with product price set to ₹5,500 (replacing prior ₹6,000).",
+  "projectStateVersion": 17,
+  "summary": "Redesign the Sentri Ring (Sentri Shakti Ring) website into a premium, high-conversion product landing page with a dark luxury-tech theme and strong direct-purchase focus, featuring a buy-focused hero, premium image catalogue with zoom, additional conversion sections (Problem, How It Works, Key Features, Why Sentri Ring comparison, Final CTA), price set to ₹5,500, and a new checkout page flow after clicking “Buy Now”/final CTA.",
   "architectural_notes": [
     "Theme requirement updated: dark premium (matte black/charcoal) with bold white typography and red accent buttons; prioritize minimal, conversion-focused layout.",
     "Product images will be user-uploaded and should be presented in a premium grid gallery with click-to-zoom/full-view interaction.",
@@ -11,7 +11,8 @@
     "User requested flow emphasis: show the product images as a Catalogue section, and place the “Buy Now” option/CTA immediately after the catalogue.",
     "Ensure no duplicate product images are rendered: keep a single premium hero image and ensure any duplicated upload appears only once across the page; preserve clean spacing after removal.",
     "Key Features titles should include tasteful, premium (not childish) emojis prefixed to each feature title.",
-    "Price requirement updated: display ₹5,500 (not ₹6,000) consistently anywhere price is shown (Hero, post-catalogue CTA if any, Final CTA/Order section, metadata if present)."
+    "Price requirement updated: display ₹5,500 (not ₹6,000) consistently anywhere price is shown (Hero, post-catalogue CTA if any, Final CTA/Order section, metadata if present).",
+    "Add a checkout page and route/flow so clicking “BUY NOW” / “Order Sentri Ring Now” takes the user to checkout after the landing-page CTA."
   ],
   "known_issues": [
     "Duplicate product image uploaded is currently appearing twice; must remove the duplicate so it appears only once on the page.",
@@ -202,6 +203,46 @@
         "REQ-23"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-add-a-dedicated-checkout-view-page-in-the-frontend-that-users-see-after-clicking-any-buy-now-order-sentri-ring-now-call-to-action-styled-consistently-with-the-existing-premium-dark-luxury-tech-theme",
+      "title": "Add a dedicated Checkout view/page in the frontend that users see after clicking any “BUY NOW” / “Order Sentri Ring Now” call-to-action, styled consistently with the existing premium dark luxury-tech theme.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-all-buy-now-and-order-sentri-ring-now-ctas-on-the-landing-page-so-they-navigate-to-the-new-checkout-view-instead-of-only-scrolling-to-the-buy-section",
+      "title": "Update all “BUY NOW” and “Order Sentri Ring Now” CTAs on the landing page so they navigate to the new Checkout view instead of only scrolling to the #buy section.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-lightweight-in-app-navigation-mechanism-that-does-not-require-editing-immutable-files-e-g-do-not-require-changes-to-frontend-src-main-tsx-and-allows-direct-linking-and-browser-back-forward-between-the-landing-view-and-the-checkout-view",
+      "title": "Implement a lightweight in-app navigation mechanism that does not require editing immutable files (e.g., do not require changes to frontend/src/main.tsx) and allows direct linking and browser back/forward between the landing view and the Checkout view.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-basic-checkout-form-with-english-only-labels-and-accessible-validation-client-side-for-typical-shipping-contact-fields-plus-a-primary-place-order-or-equivalent-action-that-produces-a-clear-on-screen-confirmation-state-without-integrating-external-payments",
+      "title": "Add a basic checkout form with English-only labels and accessible validation (client-side) for typical shipping/contact fields, plus a primary “Place Order” (or equivalent) action that produces a clear on-screen confirmation state (without integrating external payments).",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-clear-navigation-from-the-checkout-view-back-to-the-product-landing-view-e-g-a-back-to-product-link-button-preserving-the-premium-minimal-aesthetic",
+      "title": "Add clear navigation from the Checkout view back to the product landing view (e.g., a “Back to product” link/button), preserving the premium minimal aesthetic.",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -286,6 +327,12 @@
     {
       "id": "AR-14",
       "summary": "Update all displayed pricing from ₹6,000 to ₹5,500 (Hero + Final CTA/Order section and anywhere else the price appears)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Add a dedicated checkout page that users go to after clicking the “Buy Now”/order CTA",
       "reqIds": [],
       "status": "pending"
     }

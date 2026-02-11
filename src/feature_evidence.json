@@ -2,8 +2,27 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-update-all-user-visible-pricing-on-the-landing-page-from-6-000-to-5-500-including-at-minimum-the-hero-section-price-and-the-final-cta-section-price-keeping-the-same-rupee-symbol-and-comma-formatting",
-      "featureTitle": "Update all user-visible pricing on the landing page from “₹6,000” to “₹5,500”, including (at minimum) the Hero section price and the Final CTA section price, keeping the same rupee symbol and comma formatting.",
+      "featureId": "feature-add-a-dedicated-checkout-view-page-in-the-frontend-that-users-see-after-clicking-any-buy-now-order-sentri-ring-now-call-to-action-styled-consistently-with-the-existing-premium-dark-luxury-tech-theme",
+      "featureTitle": "Add a dedicated Checkout view/page in the frontend that users see after clicking any “BUY NOW” / “Order Sentri Ring Now” call-to-action, styled consistently with the existing premium dark luxury-tech theme.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/views/CheckoutView.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-24"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-all-buy-now-and-order-sentri-ring-now-ctas-on-the-landing-page-so-they-navigate-to-the-new-checkout-view-instead-of-only-scrolling-to-the-buy-section",
+      "featureTitle": "Update all “BUY NOW” and “Order Sentri Ring Now” CTAs on the landing page so they navigate to the new Checkout view instead of only scrolling to the #buy section.",
       "files": [
         "frontend/src/App.tsx"
       ],
@@ -15,15 +34,16 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-22"
+        "REQ-25"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-update-seo-title-metadata-that-includes-the-old-price-so-that-any-price-shown-in-the-html-document-title-and-meta-description-is-changed-from-6-000-to-5-500",
-      "featureTitle": "Update SEO/title metadata that includes the old price so that any price shown in the HTML document title and meta description is changed from “₹6,000” to “₹5,500”.",
+      "featureId": "feature-implement-a-lightweight-in-app-navigation-mechanism-that-does-not-require-editing-immutable-files-e-g-do-not-require-changes-to-frontend-src-main-tsx-and-allows-direct-linking-and-browser-back-forward-between-the-landing-view-and-the-checkout-view",
+      "featureTitle": "Implement a lightweight in-app navigation mechanism that does not require editing immutable files (e.g., do not require changes to frontend/src/main.tsx) and allows direct linking and browser back/forward between the landing view and the Checkout view.",
       "files": [
-        "frontend/index.html"
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useHashRoute.ts"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -33,7 +53,44 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-23"
+        "REQ-26"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-basic-checkout-form-with-english-only-labels-and-accessible-validation-client-side-for-typical-shipping-contact-fields-plus-a-primary-place-order-or-equivalent-action-that-produces-a-clear-on-screen-confirmation-state-without-integrating-external-payments",
+      "featureTitle": "Add a basic checkout form with English-only labels and accessible validation (client-side) for typical shipping/contact fields, plus a primary “Place Order” (or equivalent) action that produces a clear on-screen confirmation state (without integrating external payments).",
+      "files": [
+        "frontend/src/views/CheckoutView.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-27"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-clear-navigation-from-the-checkout-view-back-to-the-product-landing-view-e-g-a-back-to-product-link-button-preserving-the-premium-minimal-aesthetic",
+      "featureTitle": "Add clear navigation from the Checkout view back to the product landing view (e.g., a “Back to product” link/button), preserving the premium minimal aesthetic.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/views/CheckoutView.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-28"
       ],
       "confidence": "high"
     }

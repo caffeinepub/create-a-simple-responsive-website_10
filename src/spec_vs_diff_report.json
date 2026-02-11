@@ -1,46 +1,66 @@
 {
   "kind": "spec_vs_diff_report",
   "version": "1.0",
-  "generatedAt": "2026-02-11T17:26:58.488Z",
-  "summary": "REQ-22 and REQ-23 appear implemented: the Hero price in `frontend/src/App.tsx` is updated to “₹5,500”, and `frontend/index.html` title and meta description include “₹5,500”. However, the diff also includes substantial unrelated landing-page behavior/content changes (beyond price-only updates), which violates the stated non-goals/constraints.",
+  "generatedAt": "2026-02-11T17:34:50.021Z",
+  "summary": "The diff adds a dedicated Checkout view and hash-based routing to navigate between landing and checkout (including back/forward and shareable URL via #checkout), updates BUY NOW CTAs to navigate to checkout, and implements a basic validated checkout form with a confirmation state and a back-to-product control. Several additional unrequested UI/theming/SEO and content changes also appear in the diff summary.",
   "missing_requirements": [],
   "hallucinated_features": [
     {
-      "description": "Implemented/modified smooth-scrolling behavior for anchor links via a global click listener.",
-      "reason": "BuildRequest only asked to update displayed pricing and SEO metadata; it explicitly stated not to change other copy/layout/behavior.",
+      "description": "Introduced/modified broader design system and theme styling beyond the explicitly requested checkout page/CTA routing/navigation work (e.g., global CSS theme enforcement).",
+      "reason": "BuildRequest focuses on adding a checkout page, routing CTAs, lightweight navigation, validation, and a back link; global design-system changes are not explicitly requested.",
       "evidence": [
-        "frontend/src/App.tsx"
+        "frontend/src/index.css",
+        "frontend-file-summaries.txt"
       ]
     },
     {
-      "description": "Introduced/used a lightbox image modal and product gallery logic (state for lightbox, selected image, gallery filtering/deduplication).",
-      "reason": "Not requested; BuildRequest is limited to price text and SEO metadata updates only.",
+      "description": "Modified Tailwind configuration (fonts/shadows) for premium aesthetic.",
+      "reason": "Not explicitly requested as part of checkout page/routing requirements.",
       "evidence": [
-        "frontend/src/App.tsx"
+        "frontend/tailwind.config.js",
+        "frontend-file-summaries.txt"
       ]
     },
     {
-      "description": "Broader landing page redesign/added sections and conversion-focused content (as described in repo summaries and project state), beyond updating price text.",
-      "reason": "Non-goal states: “Do not change any copy other than the price text” and “Do not change styling, layout, images, or CTA button labels/links.” The diff indicates broader redesign work.",
+      "description": "Updated HTML entry (index.html) with SEO/meta tag changes and enforced dark mode class.",
+      "reason": "Not requested in REQ-24..REQ-28.",
       "evidence": [
-        "frontend-file-summaries.txt",
-        "project_state.json",
-        "frontend/src/App.tsx"
+        "frontend/index.html",
+        "frontend-file-summaries.txt"
       ]
     },
     {
-      "description": "Updated `project_state.json` summary to describe a premium landing page redesign and other features (not just a price update).",
-      "reason": "Not requested; BuildRequest is narrowly scoped to price + SEO metadata updates.",
+      "description": "Changed product image catalogue content (7 images, removed duplicate) and added/modified lightbox modal behavior (focus trap, keyboard navigation).",
+      "reason": "Not requested in REQ-24..REQ-28; these are outside checkout/routing scope.",
       "evidence": [
-        "project_state.json"
+        "frontend/src/content/productImages.ts",
+        "frontend/src/components/LightboxModal.tsx",
+        "frontend-file-summaries.txt"
+      ]
+    },
+    {
+      "description": "Added/modified a reusable Section wrapper component.",
+      "reason": "Not requested in the checkout/routing requirements.",
+      "evidence": [
+        "frontend/src/components/Section.tsx",
+        "frontend-file-summaries.txt"
+      ]
+    },
+    {
+      "description": "Added a placeholder React Query hooks file for future backend integration.",
+      "reason": "BuildRequest non-goals include not adding order persistence/APIs unless requested later; adding a future-integration placeholder is not requested.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts",
+        "frontend-file-summaries.txt"
       ]
     }
   ],
-  "confidence": 0.74,
+  "confidence": 0.7,
   "changed_files": [
     "frontend-file-summaries.txt",
-    "frontend/index.html",
     "frontend/src/App.tsx",
+    "frontend/src/hooks/useHashRoute.ts",
+    "frontend/src/views/CheckoutView.tsx",
     "project_state.json"
   ]
 }

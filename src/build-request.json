@@ -1,51 +1,109 @@
 {
   "kind": "build_request",
-  "title": "Update all displayed pricing to ₹5,500",
+  "title": "Add a dedicated checkout page and route Buy Now CTAs to it",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-22",
-      "text": "Update all user-visible pricing on the landing page from “₹6,000” to “₹5,500”, including (at minimum) the Hero section price and the Final CTA section price, keeping the same rupee symbol and comma formatting.",
+      "id": "REQ-24",
+      "text": "Add a dedicated Checkout view/page in the frontend that users see after clicking any “BUY NOW” / “Order Sentri Ring Now” call-to-action, styled consistently with the existing premium dark luxury-tech theme.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-7"
+          "msg-5"
         ],
         "quotes": [
-          "Just change the price and keep it 5,500"
+          "Also add checkout page after buy now option"
         ]
       },
       "acceptanceCriteria": [
-        "Hero section displays the price exactly as “₹5,500”.",
-        "Final CTA section (#buy) displays the price exactly as “₹5,500”.",
-        "No “₹6,000” price text remains visible anywhere in the rendered page."
+        "A Checkout view exists and is reachable from the landing page without requiring login.",
+        "Checkout UI matches the existing site theme (dark background, white text, red primary CTA styling).",
+        "Checkout contains an order summary for “Sentri Ring” with the current price shown as “₹5,500”."
       ]
     },
     {
-      "id": "REQ-23",
-      "text": "Update SEO/title metadata that includes the old price so that any price shown in the HTML document title and meta description is changed from “₹6,000” to “₹5,500”.",
+      "id": "REQ-25",
+      "text": "Update all “BUY NOW” and “Order Sentri Ring Now” CTAs on the landing page so they navigate to the new Checkout view instead of only scrolling to the #buy section.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-7"
+          "msg-5"
         ],
         "quotes": [
-          "Just change the price and keep it 5,500"
+          "Also add checkout page after buy now option"
         ]
       },
       "acceptanceCriteria": [
-        "`frontend/index.html` document `<title>` contains “₹5,500” (not “₹6,000”).",
-        "`frontend/index.html` meta description contains “₹5,500” (not “₹6,000”)."
+        "Clicking the header “BUY NOW” button opens the Checkout view.",
+        "Clicking the hero “BUY NOW” button opens the Checkout view.",
+        "Clicking the post-gallery “BUY NOW” button opens the Checkout view.",
+        "Clicking the final CTA button “Order Sentri Ring Now” opens the Checkout view."
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "text": "Implement a lightweight in-app navigation mechanism that does not require editing immutable files (e.g., do not require changes to frontend/src/main.tsx) and allows direct linking and browser back/forward between the landing view and the Checkout view.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Also add checkout page after buy now option"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can navigate from Landing → Checkout and use the browser Back button to return to the Landing view.",
+        "The Checkout view can be opened via a shareable URL mechanism (e.g., hash/query-based) without a full app rewrite.",
+        "No changes are required in immutable frontend paths (including frontend/src/main.tsx and the Internet Identity hooks)."
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "text": "Add a basic checkout form with English-only labels and accessible validation (client-side) for typical shipping/contact fields, plus a primary “Place Order” (or equivalent) action that produces a clear on-screen confirmation state (without integrating external payments).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Also add checkout page after buy now option"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout form includes at least: Full name, Phone, Email, Address fields (or an equivalent minimal shipping/contact set), with clear English labels.",
+        "Submitting with missing/invalid values shows accessible inline error messages and does not proceed.",
+        "Submitting valid details shows an on-screen confirmation state/message (no third-party payment integration required).",
+        "All inputs and buttons are keyboard navigable and have visible focus styling consistent with the theme."
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "text": "Add clear navigation from the Checkout view back to the product landing view (e.g., a “Back to product” link/button), preserving the premium minimal aesthetic.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Also add checkout page after buy now option"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout view includes a visible control to return to the landing view.",
+        "Returning to the landing view restores normal scrolling and does not leave modal/overlay states stuck open."
       ]
     }
   ],
   "constraints": [
-    "Frontend immutablePaths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui."
+    "Do not edit files under frontend.immutablePaths (including frontend/src/main.tsx, frontend/src/hooks/useInternetIdentity.ts(x), and frontend/src/hooks/useActor.ts).",
+    "Keep all user-facing text in English.",
+    "Do not add third-party authentication providers; Internet Identity remains the only supported auth option (and checkout must not require login)."
   ],
   "nonGoals": [
-    "Do not change any copy other than the price text.",
-    "Do not change styling, layout, images, or CTA button labels/links.",
-    "No backend (Motoko) changes."
+    "Implementing real payment processing (e.g., Stripe) or collecting card details.",
+    "Persisting orders to the Motoko backend or adding order management APIs (unless explicitly requested later).",
+    "Adding external databases or third-party checkout services."
   ],
   "imageRequirements": {
     "required": [],

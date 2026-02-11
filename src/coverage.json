@@ -1,18 +1,31 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-11T17:26:58.491Z",
+  "generatedAt": "2026-02-11T17:34:50.025Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 2,
-    "implemented": 2,
+    "total": 5,
+    "implemented": 5,
     "items": [
       {
-        "id": "REQ-22",
-        "summary": "Update all user-visible pricing on the landing page from “₹6,000” to “₹5,500”, including (at minimum) the Hero section price and the Final CTA section price, keeping the same rupee symbol and comma formatting.",
+        "id": "REQ-24",
+        "summary": "Add a dedicated Checkout view/page in the frontend that users see after clicking any “BUY NOW” / “Order Sentri Ring Now” call-to-action, styled consistently with the existing premium dark luxury-tech theme.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/views/CheckoutView.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/views/CheckoutView.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-25",
+        "summary": "Update all “BUY NOW” and “Order Sentri Ring Now” CTAs on the landing page so they navigate to the new Checkout view instead of only scrolling to the #buy section.",
         "status": "implemented",
         "plannedFiles": [
           "frontend/src/App.tsx"
@@ -22,14 +35,40 @@
         ]
       },
       {
-        "id": "REQ-23",
-        "summary": "Update SEO/title metadata that includes the old price so that any price shown in the HTML document title and meta description is changed from “₹6,000” to “₹5,500”.",
+        "id": "REQ-26",
+        "summary": "Implement a lightweight in-app navigation mechanism that does not require editing immutable files (e.g., do not require changes to frontend/src/main.tsx) and allows direct linking and browser back/forward between the landing view and the Checkout view.",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/index.html"
+          "frontend/src/hooks/useHashRoute.ts",
+          "frontend/src/App.tsx"
         ],
         "matchedFiles": [
-          "frontend/index.html"
+          "frontend/src/hooks/useHashRoute.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-27",
+        "summary": "Add a basic checkout form with English-only labels and accessible validation (client-side) for typical shipping/contact fields, plus a primary “Place Order” (or equivalent) action that produces a clear on-screen confirmation state (without integrating external payments).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/views/CheckoutView.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/views/CheckoutView.tsx"
+        ]
+      },
+      {
+        "id": "REQ-28",
+        "summary": "Add clear navigation from the Checkout view back to the product landing view (e.g., a “Back to product” link/button), preserving the premium minimal aesthetic.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/views/CheckoutView.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/views/CheckoutView.tsx",
+          "frontend/src/App.tsx"
         ]
       }
     ]
@@ -39,8 +78,9 @@
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/index.html",
     "frontend/src/App.tsx",
+    "frontend/src/hooks/useHashRoute.ts",
+    "frontend/src/views/CheckoutView.tsx",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

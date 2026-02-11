@@ -1,36 +1,101 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Update landing page and SEO price to ₹5,500",
+  "title": "Dedicated Checkout page with hash-based navigation and updated BUY NOW CTAs",
   "requirements": [
     {
-      "id": "REQ-22",
-      "summary": "Change all user-visible landing page price text from ₹6,000 to ₹5,500 (Hero + Final CTA minimum) while preserving rupee symbol and comma formatting.",
+      "id": "REQ-24",
+      "summary": "Add a dedicated Checkout view styled to match the premium dark luxury-tech theme and include an order summary for Sentri Ring at ₹5,500.",
       "acceptanceCriteria": [
-        "Hero section displays the price exactly as “₹5,500”.",
-        "Final CTA section (#buy) displays the price exactly as “₹5,500”.",
-        "No “₹6,000” price text remains visible anywhere in the rendered page."
+        "A Checkout view exists and is reachable from the landing page without requiring login.",
+        "Checkout UI matches the existing site theme (dark background, white text, red primary CTA styling).",
+        "Checkout contains an order summary for “Sentri Ring” with the current price shown as “₹5,500”."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/views/CheckoutView.tsx",
+          "operation": "create",
+          "description": "Create a dedicated Checkout view component (premium dark theme, white text, red primary CTA) that includes an order summary for “Sentri Ring” with price “₹5,500”. Use shadcn-ui components (e.g., Button) where appropriate to stay consistent with the existing UI primitives; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the new Checkout view into the app's render flow so it can be displayed as a standalone view (not a modal) while preserving the existing landing page layout and theme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "summary": "Update all landing page BUY NOW / Order Sentri Ring Now CTAs to navigate to Checkout instead of scrolling to #buy.",
+      "acceptanceCriteria": [
+        "Clicking the header “BUY NOW” button opens the Checkout view.",
+        "Clicking the hero “BUY NOW” button opens the Checkout view.",
+        "Clicking the post-gallery “BUY NOW” button opens the Checkout view.",
+        "Clicking the final CTA button “Order Sentri Ring Now” opens the Checkout view."
       ],
       "file_operations": [
         {
           "path": "frontend/src/App.tsx",
           "operation": "modify",
-          "description": "Update the Hero section price text and the Final CTA (#buy) price text from “₹6,000” to “₹5,500”. Ensure there are no remaining visible “₹6,000” strings in this rendered landing page, and do not change any other copy, styling, layout, images, or CTA labels/links."
+          "description": "Update the header, hero, post-gallery, and final CTA controls so they navigate to the Checkout view via the chosen in-app navigation mechanism (e.g., set location hash to the Checkout route) rather than linking to #buy. Ensure existing Button styling remains consistent (shadcn-ui Button usage); verify the component's usage instructions before implementing."
         }
       ]
     },
     {
-      "id": "REQ-23",
-      "summary": "Update SEO metadata in the HTML document so title and meta description show ₹5,500 instead of ₹6,000.",
+      "id": "REQ-26",
+      "summary": "Implement lightweight hash-based in-app navigation supporting shareable URLs and browser back/forward without editing immutable files.",
       "acceptanceCriteria": [
-        "`frontend/index.html` document `<title>` contains “₹5,500” (not “₹6,000`).",
-        "`frontend/index.html` meta description contains “₹5,500” (not “₹6,000`)."
+        "Users can navigate from Landing → Checkout and use the browser Back button to return to the Landing view.",
+        "The Checkout view can be opened via a shareable URL mechanism (e.g., hash/query-based) without a full app rewrite.",
+        "No changes are required in immutable frontend paths (including frontend/src/main.tsx and the Internet Identity hooks)."
       ],
       "file_operations": [
         {
-          "path": "frontend/index.html",
+          "path": "frontend/src/hooks/useHashRoute.ts",
+          "operation": "create",
+          "description": "Add a small hook that reads/writes a hash-based route (e.g., landing vs checkout) and subscribes to hashchange so browser back/forward works and URLs are shareable."
+        },
+        {
+          "path": "frontend/src/App.tsx",
           "operation": "modify",
-          "description": "Replace “₹6,000” with “₹5,500” in the document <title> and the meta name=\"description\" content value. Do not modify any other metadata or HTML structure."
+          "description": "Adopt the hash-based navigation hook to conditionally render Landing vs Checkout. Adjust the existing smooth-scroll anchor click handler so Checkout navigation is not treated as a scroll-to-element action (and other # anchors can keep smooth-scrolling). Also ensure switching views closes any open LightboxModal state to prevent scroll lock from persisting."
+        }
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "summary": "Add an English-only checkout form with accessible client-side validation and a clear on-screen confirmation state (no payments).",
+      "acceptanceCriteria": [
+        "Checkout form includes at least: Full name, Phone, Email, Address fields (or an equivalent minimal shipping/contact set), with clear English labels.",
+        "Submitting with missing/invalid values shows accessible inline error messages and does not proceed.",
+        "Submitting valid details shows an on-screen confirmation state/message (no third-party payment integration required).",
+        "All inputs and buttons are keyboard navigable and have visible focus styling consistent with the theme."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/views/CheckoutView.tsx",
+          "operation": "modify",
+          "description": "Implement the checkout form fields (Full name, Phone, Email, Address) with English labels, client-side validation, and accessible inline error messaging (e.g., aria-invalid + error text association). Add a primary “Place Order” action that shows an in-view confirmation state on success and does not integrate payments. Use shadcn-ui components where they improve consistency (e.g., Button) while ensuring visible focus styling; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "summary": "Add a premium, minimal 'Back to product' control on Checkout that returns to the landing view cleanly.",
+      "acceptanceCriteria": [
+        "Checkout view includes a visible control to return to the landing view.",
+        "Returning to the landing view restores normal scrolling and does not leave modal/overlay states stuck open."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/views/CheckoutView.tsx",
+          "operation": "modify",
+          "description": "Add a visible “Back to product” link/button that navigates back to the landing route via the same hash-based mechanism, preserving the premium minimal aesthetic. Use shadcn-ui Button (or consistent link styling) for accessibility and focus states; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure returning from Checkout to Landing resets any transient UI state that could interfere with scrolling (e.g., close LightboxModal and release any scroll locking) so the landing page behaves normally after navigation."
         }
       ]
     }

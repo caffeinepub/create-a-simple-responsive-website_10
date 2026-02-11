@@ -3,19 +3,26 @@ import { Button } from '@/components/ui/button';
 import { ShieldCheck, Zap, MapPin, Bell, Feather, Battery, Radio, Shield, Smartphone, AlertCircle } from 'lucide-react';
 import { productImages } from './content/productImages';
 import LightboxModal from './components/LightboxModal';
+import CheckoutView from './views/CheckoutView';
+import { useHashRoute } from './hooks/useHashRoute';
 
 function App() {
+  const { route, navigate } = useHashRoute();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState({ src: '', alt: '' });
 
   useEffect(() => {
-    // Smooth scroll behavior for anchor links
+    // Smooth scroll behavior for anchor links (but not for checkout navigation)
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       const anchor = target.closest('a[href^="#"]');
       if (anchor) {
-        e.preventDefault();
         const href = anchor.getAttribute('href');
+        // Don't handle checkout navigation here
+        if (href === '#checkout') {
+          return;
+        }
+        e.preventDefault();
         if (href && href !== '#') {
           const element = document.querySelector(href);
           if (element) {
@@ -29,10 +36,26 @@ function App() {
     return () => document.removeEventListener('click', handleAnchorClick);
   }, []);
 
+  // Close lightbox when switching views
+  useEffect(() => {
+    if (route === 'checkout') {
+      setLightboxOpen(false);
+    }
+  }, [route]);
+
   const openLightbox = (src: string, alt: string) => {
     setSelectedImage({ src, alt });
     setLightboxOpen(true);
   };
+
+  const handleBuyNowClick = () => {
+    navigate('checkout');
+  };
+
+  // Render checkout view
+  if (route === 'checkout') {
+    return <CheckoutView />;
+  }
 
   // Filter out the hero image from the gallery to prevent duplication
   const heroImage = productImages[0];
@@ -52,11 +75,11 @@ function App() {
           </div>
           
           <Button 
-            asChild
+            onClick={handleBuyNowClick}
             size="lg"
             className="bg-primary text-white hover:bg-primary/90 font-semibold"
           >
-            <a href="#buy">BUY NOW</a>
+            BUY NOW
           </Button>
         </nav>
       </header>
@@ -82,11 +105,11 @@ function App() {
 
                 <div className="space-y-3">
                   <Button 
-                    asChild
+                    onClick={handleBuyNowClick}
                     size="lg"
                     className="bg-primary text-white hover:bg-primary/90 font-semibold text-lg px-8 py-6 h-auto w-full sm:w-auto"
                   >
-                    <a href="#buy">BUY NOW</a>
+                    BUY NOW
                   </Button>
                   <p className="text-white/60 text-sm">
                     Secure Checkout | Limited Availability
@@ -143,11 +166,11 @@ function App() {
                 Ready to Secure Your Safety?
               </h3>
               <Button 
-                asChild
+                onClick={handleBuyNowClick}
                 size="lg"
                 className="bg-primary text-white hover:bg-primary/90 font-bold text-xl px-12 py-8 h-auto rounded-xl shadow-2xl shadow-primary/30 transition-all hover:shadow-primary/50 hover:scale-105"
               >
-                <a href="#buy">BUY NOW</a>
+                BUY NOW
               </Button>
             </div>
           </div>
@@ -336,6 +359,7 @@ function App() {
               </div>
 
               <Button 
+                onClick={handleBuyNowClick}
                 size="lg"
                 className="bg-primary text-white hover:bg-primary/90 font-bold text-xl px-12 py-8 h-auto rounded-xl shadow-2xl shadow-primary/30 transition-all hover:shadow-primary/50 hover:scale-105"
               >
